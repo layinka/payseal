@@ -1,0 +1,50 @@
+{
+  "name": "payseal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "PaySeal: Post-Quantum Confidential Invoicing, Payroll & Everyday Payments on QoreChain EVM (Hardhat 3 + hardhat-deploy + QoreSeal ML-KEM-1024 + pqcVerify).",
+  "scripts": {
+    "build": "hardhat build",
+    "test": "hardhat test",
+    "window": "tsx --env-file=.env scripts/window.ts",
+    "deploy:local": "hardhat deploy",
+    "deploy:testnet": "hardhat deploy --network qorechainTestnet",
+    "export:frontend": "tsx scripts/export-frontend.ts",
+    "typecheck": "tsc --noEmit",
+    "frontend:dev": "pnpm --dir frontend dev",
+    "frontend:build": "pnpm --dir frontend build"
+  },
+  "dependencies": {
+    "@cosmjs/stargate": "^0.39.0",
+    "@openzeppelin/contracts": "^5.1.0",
+    "@qorechain/evm": "^0.14.0",
+    "@qorechain/handles": "^0.1.0",
+    "@qorechain/pqc": "^0.2.3",
+    "@qorechain/qoreseal": "^0.1.0",
+    "@qorechain/qoresign": "^0.2.0",
+    "@qorechain/sdk": "^0.14.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ignition": "^3.1.9",
+    "@nomicfoundation/hardhat-ignition-viem": "^3.1.6",
+    "@nomicfoundation/hardhat-keystore": "^3.1.2",
+    "@nomicfoundation/hardhat-network-helpers": "^3.0.12",
+    "@nomicfoundation/hardhat-node-test-runner": "^3.1.2",
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.7",
+    "@nomicfoundation/hardhat-verify": "^3.1.4",
+    "@nomicfoundation/hardhat-viem": "^3.1.0",
+    "@nomicfoundation/hardhat-viem-assertions": "^3.1.5",
+    "@nomicfoundation/ignition-core": "^3.1.11",
+    "@rocketh/deploy": "^0.22.5",
+    "@rocketh/node": "^0.22.5",
+    "@types/node": "^22.7.5",
+    "hardhat": "^3.21.1",
+    "hardhat-deploy": "^2.4.0",
+    "rocketh": "^0.26.3",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.3",
+    "viem": "^2.47.6"
+  }
+}
