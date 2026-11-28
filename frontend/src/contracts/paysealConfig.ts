@@ -45,8 +45,8 @@ export const PAYMENT_CATEGORIES = [
 // Updated automatically by `pnpm run export:frontend` after deploying to qorechainTestnet (9800)
 export const PAYSEAL_DEPLOYMENTS = {
   chainId: 9800,
-  PaySealKeyDirectory: "0x0000000000000000000000000000000000000000" as Address,
-  PaySealConfidentialPay: "0x0000000000000000000000000000000000000000" as Address,
+  PaySealKeyDirectory: "0xbca1d30c6aaccd57029aaeb028642551ce6dc7df" as Address,
+  PaySealConfidentialPay: "0x453ecae4dacfdd3dca221044b89c31a5441a270e" as Address,
 };
 
 export const PAYSEAL_KEY_DIRECTORY_ABI = [
