@@ -27,31 +27,42 @@ On normal blockchains, every time you pay rent, split a bill with friends, send 
 - **[PaySealConfidentialPay.sol](contracts/PaySealConfidentialPay.sol):** Handles confidential invoices, direct personal payments, 1-tx batch payroll, PRISM consensus epoch stamping (`0x...0c01`), and `ML-DSA-87` quantum-protected escrow releases/refunds.
 - **[STARTER_SECURITY_AUDIT.md](docs/STARTER_SECURITY_AUDIT.md):** Line-by-line security audit we performed on the official starter templates before installing dependencies.
 
-### Deployed Diana Testnet (`9800`) Addresses
+### Deployed Diana Testnet (`qorechain-diana`, Chain ID `9800`) Contracts & Proofs
 
-| Component | Address |
-| :--- | :--- |
-| **Deployer Native Address (`qor1...`)** | `[FILL_AFTER_TESTNET_DEPLOY]` |
-| **`PaySealKeyDirectory` Contract (`0x...`)** | `[FILL_AFTER_TESTNET_DEPLOY]` |
-| **`PaySealConfidentialPay` Contract (`0x...`)** | `[FILL_AFTER_TESTNET_DEPLOY]` |
+| Component | Live Address / Transaction Hash | Explorer |
+| :--- | :--- | :--- |
+| **`PaySealKeyDirectory` Contract** | `0xbca1d30c6aaccd57029aaeb028642551ce6dc7df` | [View Contract](https://explore.qore.network/address/0xbca1d30c6aaccd57029aaeb028642551ce6dc7df) |
+| **`PaySealConfidentialPay` Contract** | `0x453ecae4dacfdd3dca221044b89c31a5441a270e` | [View Contract](https://explore.qore.network/address/0x453ecae4dacfdd3dca221044b89c31a5441a270e) |
+| **Deployer Native Address (`qor1...`)** | `qor1jv9qfmqgecpe4uup4crfwlgauavazh7fc2ra03` | [View Account](https://explore.qore.network/address/qor1jv9qfmqgecpe4uup4crfwlgauavazh7fc2ra03) |
+| **Deployer EVM Address (`0x...`)** | `0x930a04ec08CE039aF381Ae06977D1de759D15fc9` | [View Account](https://explore.qore.network/address/0x930a04ec08CE039aF381Ae06977D1de759D15fc9) |
+| **`PaySealKeyDirectory` Deploy Tx** | `0x6072afbc6b546ea9d582cc46c450ee5d9dc674a0ed1dd6a358fff91904f28615` | [View Tx](https://explore.qore.network/tx/0x6072afbc6b546ea9d582cc46c450ee5d9dc674a0ed1dd6a358fff91904f28615) |
+| **`PaySealConfidentialPay` Deploy Tx** | `0xe7bd2841869197340a6256722180ffd8e731298aaf571d34d49394afef4296cd` | [View Tx](https://explore.qore.network/tx/0xe7bd2841869197340a6256722180ffd8e731298aaf571d34d49394afef4296cd) |
+| **`ML-DSA-87` Key Registration Tx** | `F73AF788E597F48EEE0EDB2A2DCA141457BED1E160818D4EF3F1276E976156D9` | [View Tx](https://explore.qore.network/tx/F73AF788E597F48EEE0EDB2A2DCA141457BED1E160818D4EF3F1276E976156D9) |
+| **Scoped Operational EVM Window Tx** | `9F5B32B5EF1695131D9F2052F42A46726F36C9484C692370D9BC8AC99BCE391F` | [View Tx](https://explore.qore.network/tx/9F5B32B5EF1695131D9F2052F42A46726F36C9484C692370D9BC8AC99BCE391F) |
 
 ---
 
-## 3. Quick Start (Run Tests & Web App Locally)
+## 3. Quick Start (Contracts, Backend & Web App Locally)
 
 ```bash
-# 1. Install smart contract dependencies & run Hardhat 3 + QoreSeal TypeScript tests
+# 1. Smart contracts (Hardhat 3 + hardhat-deploy + QoreSeal tests)
 pnpm install
 pnpm run build
 pnpm run test
-
-# 2. Deploy locally with hardhat-deploy (TypeScript)
 pnpm run deploy:local
 
-# 3. Start the Wagmi + RainbowKit + QoreX + QoreSeal web app
-cd frontend
+# 2. Zero-Knowledge Backend (Node 24 + Fastify 5 + Drizzle + PostgreSQL + BullMQ + Scalar + Handlebars)
+cd backend
+cp .env.example .env            # Point DATABASE_URL & REDIS_URL to your local Postgres & Redis
 pnpm install
-pnpm run dev
+pnpm run db:push                # Push Drizzle schema to PostgreSQL
+pnpm run db:seed                # Seed Alice (Employer), Bob (Freelancer/Employee) & Carol (CPA)
+pnpm run dev                    # API: :4000 | Scalar Docs: /docs | BullMQ UI: /admin/queues
+
+# 3. Full SaaS Frontend (Marketing Home Page + Multi-Role Dashboard)
+cd ../frontend
+pnpm install
+pnpm run dev                    # Opens on http://localhost:5173
 ```
 
 ### Deploying to QoreChain Diana Testnet (`9800`)
@@ -71,4 +82,5 @@ pnpm run window open-scoped <PaySealKeyDirectoryAddr>,<PaySealConfidentialPayAdd
 
 - **Starter Templates:** `create-qorechain-dapp@0.14.0` (`hardhat` and `viem-wagmi` templates)
 - **QoreChain Kits:** `@qorechain/sdk`, `@qorechain/evm`, `@qorechain/pqc`, `@qorechain/qoresign`, `@qorechain/qoreseal`, `@qorechain/handles`, `@qorechain/qorex-rainbowkit`, `@qorechain/qorex-types`, `@qorechain/react`
-- **Smart Contract & Web3 Libraries:** Hardhat 3, `hardhat-deploy` v2 (`rocketh`), OpenZeppelin Contracts v5 (`ReentrancyGuard`, `SafeERC20`), Viem, Wagmi v2, RainbowKit, React, Vite.
+- **Smart Contract & Web3 Libraries:** Hardhat 3, `hardhat-deploy` v2 (`rocketh`), OpenZeppelin Contracts v5 (`ReentrancyGuard`, `SafeERC20`), Viem, Wagmi v2, RainbowKit, React, React Router, Lucide React, Vite.
+- **Backend Libraries:** Fastify 5, `fastify-type-provider-zod`, `@fastify/swagger`, `@scalar/fastify-api-reference`, Drizzle ORM, PostgreSQL, BullMQ, `@bull-board/fastify`, Handlebars, Nodemailer (Resend SMTP mode).
