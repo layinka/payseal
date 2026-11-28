@@ -1,0 +1,12 @@
+<h2 style="margin:0 0 12px;color:#34d399;font-size:20px;">Payment Confirmed on QoreChain</h2>
+<p style="margin:0 0 16px;color:#cbd5e1;line-height:1.6;">
+  Payment of <strong>{{amountDisplay}} {{tokenSymbol}}</strong> for <strong>{{invoiceNumber}}</strong> ({{title}}) has been confirmed!
+</p>
+{{#if txHash}}
+<div style="background:#1e293b;border-radius:10px;padding:12px;margin-bottom:20px;font-size:12px;word-break:break-all;color:#38bdf8;">
+  Transaction Hash: {{txHash}}
+</div>
+{{/if}}
+<a href="{{appBaseUrl}}/app/invoices" style="display:inline-block;padding:12px 22px;background:#0ea5e9;color:#082f49;font-weight:700;text-decoration:none;border-radius:10px;">
+  Open Encrypted Receipt
+</a>

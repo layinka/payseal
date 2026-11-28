@@ -1,0 +1,43 @@
+{
+  "name": "payseal-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "PaySeal Zero-Knowledge Notification, Invoicing & Payroll Backend (Node 24 + Fastify 5 + Drizzle ORM + PostgreSQL + BullMQ + Bull Board + Handlebars + Resend SMTP + Scalar OpenAPI).",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "build": "tsc",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "db:push": "node --env-file-if-exists=.env ./node_modules/drizzle-kit/bin.cjs push",
+    "db:generate": "node --env-file-if-exists=.env ./node_modules/drizzle-kit/bin.cjs generate",
+    "db:seed": "tsx --env-file-if-exists=.env src/db/seed.ts"
+  },
+  "dependencies": {
+    "@bull-board/api": "^6.7.0",
+    "@bull-board/fastify": "^6.7.0",
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/cors": "^10.0.1",
+    "@fastify/helmet": "^13.0.1",
+    "@fastify/swagger": "^9.4.2",
+    "@scalar/fastify-api-reference": "^1.28.10",
+    "bullmq": "^5.34.0",
+    "drizzle-orm": "^0.39.0",
+    "fastify": "^5.2.1",
+    "fastify-type-provider-zod": "^4.0.2",
+    "handlebars": "^4.7.8",
+    "ioredis": "^5.5.0",
+    "nodemailer": "^6.10.0",
+    "postgres": "^3.4.5",
+    "viem": "^2.47.6",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/nodemailer": "^6.4.17",
+    "drizzle-kit": "^0.30.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  }
+}

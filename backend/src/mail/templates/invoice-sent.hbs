@@ -1,0 +1,17 @@
+<h2 style="margin:0 0 12px;color:#f8fafc;font-size:20px;">New Confidential Invoice Received</h2>
+<p style="margin:0 0 16px;color:#cbd5e1;line-height:1.6;">
+  <strong>{{senderName}}</strong> sent you a {{#if isRecurring}}recurring ({{recurrenceInterval}}){{else}}one-time{{/if}} confidential invoice on PaySeal.
+</p>
+<div style="background:#1e293b;border-radius:12px;padding:16px;margin-bottom:20px;">
+  <div style="font-size:13px;color:#94a3b8;">Invoice Number</div>
+  <div style="font-size:16px;font-weight:700;color:#f8fafc;margin-bottom:10px;">{{invoiceNumber}} &mdash; {{title}}</div>
+  <div style="font-size:13px;color:#94a3b8;">Amount Due</div>
+  <div style="font-size:22px;font-weight:800;color:#34d399;margin-bottom:10px;">{{amountDisplay}} {{tokenSymbol}}</div>
+  <div style="font-size:13px;color:#94a3b8;">Due Date: <strong style="color:#f8fafc;">{{dueDate}}</strong></div>
+</div>
+<p style="margin:0 0 20px;color:#94a3b8;font-size:13px;">
+  The itemized invoice details are sealed with ML-KEM-1024 quantum encryption. Open PaySeal and connect your wallet to decrypt and pay safely.
+</p>
+<a href="{{appBaseUrl}}/pay/{{invoiceId}}" style="display:inline-block;padding:12px 22px;background:#10b981;color:#022c22;font-weight:700;text-decoration:none;border-radius:10px;">
+  View, Scan QR &amp; Pay Invoice
+</a>
