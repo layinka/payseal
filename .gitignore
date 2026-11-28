@@ -20,3 +20,4 @@ frontend/node_modules/
 Thumbs.db
 *.log
 /backend/dist
+/SUBMISSION.md
