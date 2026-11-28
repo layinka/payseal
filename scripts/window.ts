@@ -207,12 +207,12 @@ async function openScoped(): Promise<void> {
     .map((s) => s.trim())
     .filter(Boolean);
   const acc = await account();
-  const blocks = BigInt(process.env.QORE_WINDOW_BLOCKS ?? "600");
-  const maxTxs = BigInt(process.env.QORE_WINDOW_TXS ?? "10");
-  const perTx = evmWindowCost({ gas: 2_000_000n, maxFeePerGas: 250_000_000_000n });
-  const maxValue = BigInt(process.env.QORE_WINDOW_MAX_UQOR ?? (perTx * maxTxs).toString());
+  const blocks = BigInt(process.env.QORE_WINDOW_BLOCKS ?? "17280");
+  const maxTxs = BigInt(process.env.QORE_WINDOW_TXS ?? "100");
+  const maxValue = BigInt(process.env.QORE_WINDOW_MAX_UQOR ?? "50000000");
   const msg = openEvmWindowMsg({ sender: acc.cosmos, blocks, maxTxs, maxValue, allowedTargets });
   console.log(`opened SCOPED operational window: ${await broadcast(acc, "hybrid", [msg])}`);
+  console.log(`window: ${blocks} blocks (~6h), ${maxTxs} txs, ${maxValue} uqor`);
   console.log(`allowedTargets: ${allowedTargets.join(", ")}`);
 }
 
